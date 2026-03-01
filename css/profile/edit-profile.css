@@ -1,0 +1,265 @@
+/* ================= SETTINGS PAGE ================= */
+
+:root {
+    --primary-red: #8b0000;
+    --navy-blue: #1a2a44;
+    --gold-accent: #c5a059;
+    --bg-cream: #fdfaf5;
+    --white: #ffffff;
+    --title-font: 'Playfair Display', serif;
+    --body-font: 'Poppins', sans-serif;
+    --primary-color: #fc7703;
+}
+
+.settings-page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-header h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #7b8aa0;
+    margin-bottom: 30px;
+}
+
+/* ================= SUCCESS TOAST ================= */
+
+.toast-success {
+    position: fixed;
+    top: 90px;
+    right: 40px;
+    background: #ffffff;
+    border-left: 4px solid #22c55e;
+    padding: 14px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 999;
+}
+
+.toast-icon {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.toast-close {
+    margin-left: 15px;
+    cursor: pointer;
+    color: #999;
+}
+
+/* ================= CARD ================= */
+
+.settings-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e9f2;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+/* Profile Section */
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.profile-photo {
+    position: relative;
+}
+
+.photo-placeholder {
+    width: 110px;
+    height: 110px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #94a3b8;
+}
+
+.edit-photo {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.profile-info h3 {
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    color: #7b8aa0;
+    font-size: 14px;
+}
+
+.photo-actions {
+    margin-top: 8px;
+}
+
+.photo-actions a {
+    font-size: 14px;
+    margin-right: 15px;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.photo-actions .remove {
+    color: #ef4444;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e9f2;
+    margin: 30px 0;
+}
+
+/* ================= FORM ================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* Container to pull items side-by-side */
+.side-by-side {
+    display: flex;
+    flex-direction: row; /* Aligns items horizontally */
+    gap: 40px;           /* Adjusts space between Login and Status */
+    align-items: flex-start; 
+}
+
+/* Individual item styling */
+.info-item {
+    flex: 0 1 auto;      /* Prevents items from stretching unnecessarily */
+}
+
+/* Ensure the value text looks consistent with your inputs */
+.info-value {
+    font-size: 14px;
+    color: #475569;
+    padding-top: 4px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #dce3ef;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.form-group input:disabled {
+    background: #eef2f7;
+}
+
+/* Badges */
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.blue {
+    background: #e6f0ff;
+    color: var(--primary-color);
+}
+
+.badge.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* ================= FOOTER ================= */
+
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #1e4db7;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+}
+
+/* ================= SECURITY CARD ================= */
+
+.security-card {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.security-card h3 {
+    color: #dc2626;
+    margin-bottom: 5px;
+}
+
+.security-card p {
+    color: #7b8aa0;
+}
+
+.btn-outline {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background: #f1f5f9;
+}

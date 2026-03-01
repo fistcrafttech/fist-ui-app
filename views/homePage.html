@@ -1,0 +1,135 @@
+<!-- <header class="main-header">
+    <div class="header-left">
+        <div class="header-logo">
+          <img src="assets/images/logoCropped.png" alt="Fist Craft Logo">
+        </div>
+        <h2>FISTCraft</h2>
+      </div>
+  
+    <div class="header-right">
+      <div class="notification">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+      <div class="user-info" ng-click="goToProfile()">
+        <div class="user-text">
+          <strong>{{user.displayName}}</strong><br>
+          <span ng-hide=true>Admin</span>
+        </div>
+        <div class="avatar">
+          <img ng-src="{{user.photoURL || 'images/default-avatar.png'}}">
+        </div>
+      </div>
+    </div>
+  </header> -->
+
+  <header class="main-header">
+    <div class="header-left">
+        <div class="header-logo">
+          <img src="assets/images/logoCropped.png" alt="Fist Craft Logo">
+        </div>
+        <h2>FISTCraft</h2>
+      </div>
+  
+    <div class="header-right">
+      <div class="notification">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+      <div class="user-info" ng-click="toggleTab('avatar')">
+        <div class="user-text">
+          <strong>{{user.displayName}}</strong><br>
+          <span ng-hide=true>Admin</span>
+        </div>
+        <div class="avatar">
+          <img ng-src="{{user.photoURL || 'images/default-avatar.png'}}">
+        </div>
+        <!-- Dropdown Menu for Avatar -->
+        <ul class="avatar-menu" ng-show="activeTab === 'avatar'">
+          <li><a ui-sref="dashboard.editProfile" ui-sref-active="active" ng-click="goToProfile()">Profile</a></li>
+          <li><a href="" ng-click="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  
+  <aside class="sidebar">
+    <ul class="nav-container">
+      
+      <li class="nav-group" >
+        <a href="" ng-click="toggleTab('login')" ng-class="{'active-parent': activeTab === 'login'}">
+          <i class="fa-solid fa-user-shield"></i> User Management
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'login'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'login'">
+          <li><a ui-sref="login" ui-sref-active="active" ng-hide="true">Login</a></li>
+          <li><a ui-sref="dashboard.userHome" ui-sref-active="active">User Home</a></li>
+          <li><a ui-sref="dashboard.editProfile" ui-sref-active="active">Manage Profile</a></li>
+        </ul>
+      </li>
+  
+      <li class="nav-group">
+        <a href="" ng-click="toggleTab('explore')" ng-class="{'active-parent': activeTab === 'explore'}">
+          <i class="fa-solid fa-compass"></i> Explore
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'explore'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'explore'">
+          <li><a ui-sref="careerMap" ui-sref-active="active">Career Map</a></li>
+          <li><a ui-sref="dashboard.careerSearch" ui-sref-active="active">Career Search & View Role</a></li>
+          <li><a ui-sref="assessment" ui-sref-active="active">Career Assessment</a></li>
+          <li><a ui-sref="trends" ui-sref-active="active">Market Trends</a></li>
+        </ul>
+      </li>
+  
+      <li class="nav-group">
+        <a href="" ng-click="toggleTab('plan')" ng-class="{'active-parent': activeTab === 'plan'}">
+          <i class="fa-solid fa-map"></i> Plan
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'plan'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'plan'">
+          <li><a ui-sref="planHome" ui-sref-active="active">My Plans / Plan Home</a></li>
+          <li><a ui-sref="viewPlan" ui-sref-active="active">View Plan</a></li>
+          <li><a ui-sref="sharedPlans" ui-sref-active="active">Shared with Me</a></li>
+        </ul>
+      </li>
+  
+      <li class="nav-group">
+        <a href="" ng-click="toggleTab('learn')" ng-class="{'active-parent': activeTab === 'learn'}">
+          <i class="fa-solid fa-graduation-cap"></i> Learn
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'learn'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'learn'">
+          <li><a ui-sref="learnHome" ui-sref-active="active">My Learnings / Home</a></li>
+          <li><a ui-sref="viewLearning" ui-sref-active="active">View a Learning</a></li>
+        </ul>
+      </li>
+  
+      <li class="nav-group">
+        <a href="" ng-click="toggleTab('connect')" ng-class="{'active-parent': activeTab === 'connect'}">
+          <i class="fa-solid fa-comments"></i> Connect
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'connect'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'connect'">
+          <li><a ui-sref="connectHome" ui-sref-active="active">Connect - Home</a></li>
+          <li><a ui-sref="myConnections" ui-sref-active="active">My Connections</a></li>
+          <li><a ui-sref="messages" ui-sref-active="active">Show Messages</a></li>
+        </ul>
+      </li>
+  
+      <li class="nav-group">
+        <a href="" ng-click="toggleTab('act')" ng-class="{'active-parent': activeTab === 'act'}">
+          <i class="fa-solid fa-bolt"></i> Act
+          <i class="fa-solid fa-chevron-down arrow" ng-class="{'rotate': activeTab === 'act'}"></i>
+        </a>
+        <ul class="sub-nav" ng-show="activeTab === 'act'">
+          <li><a ui-sref="actHome" ui-sref-active="active">Action - Home</a></li>
+          <li><a ui-sref="resume" ui-sref-active="active">Resume Builder</a></li>
+          <li><a ui-sref="interview" ui-sref-active="active">Interview Preparation</a></li>
+          <li><a ui-sref="jobs" ui-sref-active="active">Jobs</a></li>
+        </ul>
+      </li>
+  
+    </ul>
+  </aside>
+  
+  <main class="main-content">
+    <div ui-view></div>
+  </main>

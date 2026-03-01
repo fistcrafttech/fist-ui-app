@@ -1,0 +1,262 @@
+
+
+  /* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  } */
+  
+  .loginContainer {
+    background: #f3f6fb;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #1e293b;
+  }
+  
+  /* Header */
+  .logo-container {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  /* The circle/box around the logo */
+  .logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Keeps the image inside the bounds */
+    border-radius: 12px; /* Optional: adds rounded corners */
+  }
+  
+  /* Ensure the image fits perfectly */
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Prevents stretching; use 'cover' if you want it to fill the box */
+  }
+  
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  
+  .subtitle {
+    color: #64748b;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  
+  /* Card */
+  .card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    padding: 25px;
+  }
+  
+  .alert {
+    background: #e8f1ff;
+    color: #2563eb;
+    font-size: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .alert span {
+    margin-right: 8px;
+  }
+  
+  .card h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  /* Inputs */
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+  }
+  
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ef;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  }
+  
+  /* Forgot password */
+  .password-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .forgot {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+  }
+  
+  /* Remember */
+  .remember {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  
+  .remember input {
+    width: auto;
+    margin-right: 8px;
+  }
+  
+  /* Button */
+  .btn-primary {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+  
+  /* Divider */
+  .divider {
+    text-align: center;
+    margin: 22px 0;
+    position: relative;
+    font-size: 13px;
+    color: #64748b;
+  }
+  
+  .divider:before,
+  .divider:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 28%;
+    height: 1px;
+    background: #e2e8f0;
+  }
+  
+  .divider:before {
+    left: 0;
+  }
+  
+  .divider:after {
+    right: 0;
+  }
+  
+.social-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.social-btn {
+  flex: 1; /* Makes buttons equal width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.social-btn:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.social-btn img {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px; /* Space between icon and text */
+  object-fit: contain;
+}
+  
+  /* Footer inside card */
+  .card-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #64748b;
+  }
+  
+  .card-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  /* Bottom footer */
+  .footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+  }
+  
+  .footer a {
+    color: #64748b;
+    text-decoration: none;
+    margin: 0 8px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 480px) {
+    .card {
+      padding: 20px;
+    }
+  
+    h1 {
+      font-size: 22px;
+    }
+  
+    .social-buttons {
+      flex-direction: column;
+    }
+  }

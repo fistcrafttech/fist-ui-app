@@ -1,0 +1,584 @@
+/* ===== 1. RESET & VARIABLES ===== */
+:root {
+    --primary-red: #8b0000;
+    --navy-blue: #1a2a44;
+    --gold-accent: #c5a059;
+    --bg-cream: #fdfaf5;
+    --white: #ffffff;
+    --title-font: 'Playfair Display', serif;
+    --body-font: 'Poppins', sans-serif;
+    --primary-color: #fc7703; /* Fist Craft Orange */
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --border-color: #e5e9f2;
+    --text-muted: #6b7a99;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    overflow-x: hidden;
+}
+
+/* ===== 2. HEADER ===== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 1000;
+}
+
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.notification i {
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.user-text strong {
+    font-size: 14px;
+    display: block;
+    padding-top: 20px !important;
+    
+}
+    
+    
+    
+    
+    
+/* ===== 1. RESET & VARIABLES ===== */
+    root {
+    --primary-red: #8b0000;
+    --navy-blue: #1a2a44;
+    --gold-accent: #c5a059;
+    --bg-cream: #fdfaf5;
+    --white: #ffffff;
+    --title-font: 'Playfair Display', serif;
+    --body-font: 'Poppins', sans-serif;
+    --primary-color: #fc7703; /* Fist Craft Orange */
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --border-color: #e5e9f2;
+    --text-muted: #6b7a99;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+    body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    overflow-x: hidden;
+}
+
+/* ===== 2. HEADER ===== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 1000;
+}
+
+/* Align Logo and Title */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between logo and text */
+}
+
+.header-logo {
+    width: 35px;  /* Adjust size as needed */
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.header-left h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--navy-blue);
+    line-height: 1; /* Helps with vertical centering */
+}
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.notification
+    i {
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.user-text
+    strong {
+    font-size: 14px;
+    display: block;
+}
+
+.user-text
+    span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.avatar
+    img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== 3. SIDEBAR (Accordion Style) ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border-color);
+    padding-top: calc(var(--header-height) + 20px);
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.nav-container {
+    list-style: none;
+    padding: 0 15px;
+}
+
+/* Parent Tab Item */
+.nav-group {
+    margin-bottom: 5px;
+}
+
+/* Main Link Styling */
+.sidebar .nav-group >
+    a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-group >
+    a i:first-child {
+    width: 20px;
+    margin-right: 12px;
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+/* Hover & Active States for Parent */
+.sidebar .nav-group >
+    a:hover {
+    background: #f7fafc;
+    color: var(--primary-color);
+}
+
+.active-parent {
+    background: #fff5ed !important;
+    color: var(--primary-color) !important;
+}
+
+.active-parent
+    i:first-child {
+    color: var(--primary-color) !important;
+}
+
+/* Chevron Arrow */
+.arrow {
+    margin-left: auto;
+    font-size: 10px;
+    transition: transform 0.3s ease;
+    color: #cbd5e0;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+/* ===== 4. SUB-NAVIGATION ===== */
+.sub-nav {
+    list-style: none;
+    padding-left: 38px; /* Indented under main text */
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.sub-nav
+    li {
+    margin-bottom: 2px;
+}
+
+.sub-nav
+    li a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #718096;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.sub-nav
+    li a:hover {
+    color: var(--primary-color);
+    background: #fcfcfc;
+}
+
+/* Active Sub-Tab Style (UI-Router State) */
+.sub-nav
+    li a.active {
+    color: var(--primary-color);
+    font-weight: 700;
+    background: transparent;
+    position: relative;
+}
+
+/* Optional Dot indicator for active sub-tab */
+.sub-nav
+    li a.active::before {
+    content: "•";
+    position: absolute;
+    left: -12px;
+    color: var(--primary-color);
+}
+
+/* ===== 5. MAIN CONTENT AREA ===== */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: calc(var(--header-height) + 40px) 40px 40px 40px;
+    min-height: 100vh;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Card Style */
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: #7b8aa0;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Simple Animation for sub-nav appearance */
+[
+    ng-show] {
+    transition: all 0.3s ease-in-out;
+};
+
+
+.user-text span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== 3. SIDEBAR (Accordion Style) ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border-color);
+    padding-top: calc(var(--header-height) + 20px);
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.nav-container {
+    list-style: none;
+    padding: 0 15px;
+}
+
+/* Parent Tab Item */
+.nav-group {
+    margin-bottom: 5px;
+}
+
+/* Main Link Styling */
+.sidebar .nav-group > a {
+    display: flex;
+    align-items: start;
+    padding: 15px 0px;
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-group > a i:first-child {
+    width: 20px;
+    margin-right: 12px;
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+/* Hover & Active States for Parent */
+.sidebar .nav-group > a:hover {
+    background: #f7fafc;
+    color: var(--primary-color);
+}
+
+.active-parent {
+    background: #fff5ed !important;
+    color: var(--primary-color) !important;
+}
+
+.active-parent i:first-child {
+    color: var(--primary-color) !important;
+}
+
+/* Chevron Arrow */
+.arrow {
+    margin-left: auto;
+    font-size: 10px;
+    transition: transform 0.3s ease;
+    color: #cbd5e0;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+/* ===== 4. SUB-NAVIGATION ===== */
+.sub-nav {
+    list-style: none;
+    padding-left: 38px; /* Indented under main text */
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.sub-nav li {
+    margin-bottom: 2px;
+}
+
+.sub-nav li a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #718096;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.sub-nav li a:hover {
+    color: var(--primary-color);
+    background: #fcfcfc;
+}
+
+/* Active Sub-Tab Style (UI-Router State) */
+.sub-nav li a.active {
+    color: var(--primary-color);
+    font-weight: 700;
+    background: transparent;
+    position: relative;
+}
+
+/* Optional Dot indicator for active sub-tab */
+.sub-nav li a.active::before {
+    content: "•";
+    position: absolute;
+    left: -12px;
+    color: var(--primary-color);
+}
+
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Card Style */
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: #7b8aa0;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Simple Animation for sub-nav appearance */
+[ng-show] {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Avatar menu css */
+.avatar-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--white); /* Inherited from root */
+    border: 1px solid var(--border-color); /* Inherited from root */
+    border-radius: 8px; /* Rounded corners for the menu */
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+  }
+  
+  .avatar-menu li {
+    padding: 10px 20px; /* Increased padding for better spacing */
+    border-radius: 6px; /* Rounded corners for menu items */
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+  }
+  
+  .avatar-menu li a {
+    text-decoration: none;
+    color: var(--navy-blue); /* Inherited from root */
+    font-weight: 500; /* Slightly bolder text for better readability */
+  }
+  
+  .avatar-menu li:hover {
+    background-color: var(--primary-color); /* Fist Craft Orange */
+    color: var(--white); /* White text on hover */
+  }
+  
+  .avatar-menu li a:hover {
+    color: var(--white); /* Ensure text color stays white on hover */
+  }
+  
+  .user-info {
+    position: relative;
+    cursor: pointer; /* Pointer cursor to indicate interactivity */
+  }
+  
+  .user-info:hover .avatar-menu {
+    display: block;
+  }

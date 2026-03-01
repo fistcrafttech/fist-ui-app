@@ -1,0 +1,154 @@
+<div class="settings-page">
+
+    <!-- Success Toast -->
+    <div class="toast-success" ng-hide="true">
+        <span class="toast-icon">✔</span>
+        Profile updated successfully.
+        <span class="toast-close">×</span>
+    </div>
+
+    <!-- Page Title -->
+    <div class="page-header">
+        <h1>Account Settings</h1>
+        <p>Update your personal information and profile details.</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="settings-card">
+
+        <!-- Profile Photo Section -->
+        <div class="profile-section">
+            <div class="profile-photo">
+                <div class="photo-placeholder">
+                    <span>👤</span>
+                </div>
+                <button class="edit-photo">✎</button>
+            </div>
+
+            <div class="profile-info">
+                <h3>Profile Photo</h3>
+                <p>JPG, GIF or PNG. Max size 2MB.</p>
+                <div class="photo-actions">
+                    <a >Upload new</a>
+                    <a class="remove">Remove</a>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Form Section -->
+        <div class="form-grid">
+
+            <!-- <div class="form-group">
+                <label>User ID</label>
+                <input type="text" value="{{loginProfile.user.identity.userId}}"" disabled>
+            </div> -->
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" value="{{loginProfile.user.identity.email}}" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" value="{{loginProfile.user.identity.firstName}}" >
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" value="{{loginProfile.user.identity.lastName}}">
+            </div>
+
+            <div class="form-group ">
+                <label>Phone Number</label>
+                <input type="text" value="{{loginProfile.user.contact.phoneNumber}}">
+            </div>
+            
+            <div class="form-group">
+                <label>Date Of Birth</label>
+                <input type="date" value="{{loginProfile.user.identity.dateOfBirth}}" >
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" value="{{loginProfile.user.location.city}}" >
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input type="text" value="{{loginProfile.user.location.state}}" >
+            </div>
+
+            <div class="form-group">    
+                <label>Country</label>
+                <input type="text" value="{{loginProfile.user.location.country}}" >
+            </div><br>
+
+
+            <div class="form-group">
+                <label>Highest Level Of Education</label>
+                <input type="text" value="{{loginProfile.user.educationAndWork.highestEducation}}" >
+            </div>  
+
+            <div class="form-group">
+                <label>Field Of Study</label>
+                <input type="text" value="{{loginProfile.user.educationAndWork.fieldOfStudy}}" >
+            </div>
+
+            <div class="form-group">
+                <label>Current Occupation</label>
+                <input type="text" value="{{loginProfile.user.educationAndWork.currentOccupation}}" >
+            </div>
+
+            <div class="form-group">
+                <label>Industry</label>
+                <input type="text" value="{{loginProfile.user.educationAndWork.industry}}" >
+            </div>
+
+            <div class="form-group">
+                <label>Years Of Experience</label>
+                <input type="number" value="{{loginProfile.user.educationAndWork.yearsOfExperience}}" >
+            </div>
+
+            
+
+            <div class="form-group" ng-hide="true">
+                <label>System Role</label>
+                <div class="badge blue">{{loginProfile.user.systemInfo.role}}</div>
+            </div>
+
+            <div class="form-group">
+                <div class="side-by-side">
+                    <div class="info-item">
+                        <label>Last Login</label>
+                        <div class="info-value">{{loginProfile.user.systemInfo.lastLogin | date:'medium'}}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <label>Account Status</label>
+                        <div class="badge green">● ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="card-footer">
+            <button class="btn-cancel">Cancel</button>
+            <button class="btn-primary">Save Changes</button>
+        </div>
+
+    </div>
+
+    <!-- Security Card -->
+    <div class="security-card" ng-hide="true">
+        <div>
+            <h3>Security & Privacy</h3>
+            <p>Manage your password and authentication methods.</p>
+        </div>
+        <button class="btn-outline">Change Password</button>
+    </div>
+
+</div>

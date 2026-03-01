@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fist Craft Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div>
+            <div class="logo">
+                <i class="fa-solid fa-hand"></i>
+                Fist Craft
+            </div>
+
+            <div class="menu">
+                <a ui-sref="dashboard" class="active">
+                    <i class="fa-solid fa-table"></i> Dashboard
+                </a>
+                <a ui-sref="modules">
+                    <i class="fa-solid fa-puzzle-piece"></i> Modules
+                </a>
+                <a ui-sref="settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </div>
+        </div>
+
+        <div class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">
+                MY DASHBOARD
+            </div>
+
+            <div class="header-right">
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-text">
+                        <strong>Alex Rivera</strong><br>
+                        <span>Admin</span>
+                    </div>
+                    <div class="avatar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- Angular ui-view -->
+            <div ui-view>
+
+                <!-- Default Content (Optional) -->
+                <div class="welcome">
+                    <h2>Welcome to Fist Craft</h2>
+                    <p>Configure your modules to start visualizing your operational data.</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card-box">
+                        <h4>Module Data</h4>
+                        <div class="card-placeholder"></div>
+                    </div>
+
+                    <div class="card-box">
+                        <h4>Analytics</h4>
+                        <div class="card-placeholder"></div>
+                    </div>
+
+                    <div class="card-box">
+                        <h4>Reports</h4>
+                        <div class="card-placeholder"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- AngularJS -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.29/angular-ui-router.min.js"></script>
+
+<script>
+angular.module('app', ['ui.router'])
+.config(function($stateProvider, $urlRouterProvider) {
+
+    $urlRouterProvider.otherwise('/dashboard');
+
+    $stateProvider
+        .state('dashboard', {
+            url: '/dashboard',
+            template: '<h3>Dashboard Loaded via ui-view</h3>'
+        })
+        .state('modules', {
+            url: '/modules',
+            template: '<h3>Modules Page</h3>'
+        })
+        .state('settings', {
+            url: '/settings',
+            template: '<h3>Settings Page</h3>'
+        });
+
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
