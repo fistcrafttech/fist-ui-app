@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html ng-app="fistApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fist Craft Admin</title>
+
+  <link rel="stylesheet" href="css/default.css">
+ 
+
+  <!-- Firebase v8 (Important for AngularJS compatibility) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.29/angular-ui-router.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/oclazyload/1.1.0/ocLazyLoad.min.js"></script>
+  <script src="js/main-route.js"></script>
+  <script src="services/authService.js"></script>
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyDnkJFx6VueJ4bLCD5neU_01cekNr4jhjQ",
+      authDomain: "open-fist.firebaseapp.com",
+      projectId: "open-fist",
+      appId: "1:571244137413:web:965c54f4a607b3c59159ac"
+    };
+  
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+</head>
+
+<body>
+  <div ui-view></div>
+</body>
+</html>
