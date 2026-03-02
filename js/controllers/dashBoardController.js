@@ -1,5 +1,5 @@
 var app = angular.module("fistApp");
-app.controller("dashboardController", function($scope,$state) {
+app.controller("dashboardController", function($scope,$state,$http) {
     console.info("Dashboard Controller Loaded");
     $scope.user = JSON.parse(localStorage.getItem("user"));
 
@@ -50,9 +50,6 @@ app.controller("dashboardController", function($scope,$state) {
               $scope.activeTab = tabName; // Open new one
           }
       };
-
-
-
 
 
 

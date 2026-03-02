@@ -4,13 +4,13 @@
     --card-white: #ffffff;
     --text-muted: #888888;
     --text-dark: #111111;
-    --input-bg: #1a1a1a;
+    --input-bg: #f1e6e6;
 }
 
 /* Wrapper and Layout Fixing */
 .ui-view-wrapper {
     width: 100%;
-    max-width: 1200px;
+    /* max-width: 1200px; */
     margin: 0 auto;
     padding: 20px;
     background-color: var(--dark-bg);
@@ -25,6 +25,59 @@
 /* Header & Search Bar */
 .view-header {
     margin-bottom: 40px;
+}
+
+/* Container to center the loading state across the grid */
+.loading-container {
+    grid-column: 1 / -1; /* Spans all columns in your jobs-grid */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* The actual text styling */
+.loading-text {
+    color: var(--primary-orange);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+    animation: pulseText 1.5s ease-in-out infinite;
+}
+
+/* A modern "loading bar" or spinner */
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: #333;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-bar::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    height: 100%;
+    width: 50%;
+    background: var(--primary-orange);
+    border-radius: 10px;
+    animation: loadingSlide 1.2s linear infinite;
+}
+
+/* Animations */
+@keyframes pulseText {
+    0%, 100% { opacity: 0.6; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes loadingSlide {
+    0% { left: -50%; }
+    100% { left: 150%; }
 }
 
 .header-top {
@@ -42,33 +95,58 @@
     align-items: center;
 }
 
+/* Container to keep them in one line */
 .search-bar {
-    position: relative;
     display: flex;
     align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+    border-radius: 8px;
+    overflow: hidden; /* Ensures the corners stay rounded */
 }
 
+/* Input Styling */
 .search-bar input {
     background: var(--input-bg);
     border: 1px solid #333;
-    border-radius: 8px;
-    padding: 10px 12px 10px 40px;
-    color: white;
+    border-right: none; /* Removes border between input and button */
+    border-radius: 8px 0 0 8px; /* Round only left corners */
+    padding: 12px 16px;
+    color: rgb(20, 3, 3);
     font-size: 14px;
-    width: 240px;
-    transition: width 0.3s ease;
+    width: 300px;
+    outline: none;
+    transition: all 0.3s ease;
 }
 
 .search-bar input:focus {
-    outline: none;
     border-color: var(--primary-orange);
-    width: 280px;
+    background: #f9f8f8;
 }
 
-.search-icon {
-    position: absolute;
-    left: 12px;
-    color: var(--text-muted);
+/* The Search Button */
+.search-bar button {
+    background-color: var(--primary-orange);
+    color: white;
+    border: 1px solid var(--primary-orange);
+    border-radius: 0 8px 8px 0; /* Round only right corners */
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease, transform 0.1s active;
+    white-space: nowrap;
+}
+
+/* Hover and Active States */
+.search-bar button:hover {
+    background-color: #e66b02; /* Slightly darker orange */
+    border-color: #e66b02;
+}
+
+.search-bar button:active {
+    transform: scale(0.97); /* Subtle "click" effect */
 }
 
 .filter-btn {
@@ -113,6 +191,10 @@
     margin-bottom: 50px;
 }
 
+.text-black {
+    color: var(--text-dark);
+}
+
 /* Job Card Styling */
 .job-card {
     background: var(--card-white);
@@ -129,6 +211,24 @@
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 20px;
+}
+
+/* .card-header {
+    display: flex;
+    gap: 8px; 
+    align-items: center;
+    margin-bottom: 12px;
+} */
+
+.jobmodel-tag-new {
+    background: #e6fffa; 
+    color: #00864e;  
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid #b2f5ea;
 }
 
 .tag {
@@ -223,6 +323,327 @@
 .status-count {
     color: var(--text-muted);
     font-size: 13px;
+}
+
+.pagination-container {
+    grid-column: 1 / -1; /* Center the button across the grid */
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.load-more-btn {
+    background: transparent;
+    border: 2px solid var(--primary-orange);
+    color: var(--primary-orange);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background: var(--primary-orange);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(252, 119, 3, 0.3);
+}
+
+.load-more-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.load-more-btn:hover svg {
+    transform: translateY(3px);
+}
+
+.jobmodel-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.jobmodel-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    border-color: #fc7703;
+}
+
+.jobmodel-brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.jobmodel-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #f8f9fa;
+    border: 1px solid #eee;
+}
+
+.jobmodel-logo-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; 
+}
+
+.jobmodel-logo-placeholder {
+    background-color: #fc7703;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(252, 119, 3, 0.2);
+}
+
+.jobmodel-title-group {
+    flex: 1;
+}
+
+.jobmodel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+}
+
+.jobmodel-company {
+    font-size: 14px;
+    color: #fc7703;
+    font-weight: 600;
+    margin: 0;
+}
+
+.jobmodel-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff4eb;
+    color: #fc7703;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.jobmodel-body {
+    margin: 20px 0;
+}
+
+.jobmodel-description {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    display: block;
+    white-space: pre-wrap;
+}
+
+.jobmodel-meta-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.jobmodel-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #777;
+    background: #f5f5f5;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.jobmodel-footer {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.jobmodel-apply-title {
+    font-size: 13px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* The Grid for Apply Buttons - Forced 3 Columns */
+.jobmodel-apply-grid {
+    display: grid;
+    /* Forces exactly 3 equal columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 10px;
+}
+
+.jobmodel-btn-primary {
+    background: #fc7703;
+    color: white !important;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 5px; /* Reduced side padding to fit text in 3 columns */
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px; /* Slightly smaller font to ensure text fits */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 1px solid #fc7703;
+    min-height: 44px; /* Ensures a good touch target size */
+}
+
+.jobmodel-btn-primary:hover {
+    background: #ffffff;
+    color: #fc7703 !important;
+}
+
+/* Responsive adjustment: 3 columns is too tight for small phones */
+@media (max-width: 768px) {
+    .jobmodel-apply-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .jobmodel-apply-grid {
+        grid-template-columns: 1fr; /* 1 column on small mobile */
+    }
+}
+
+.jobmodel-btn-primary {
+    background: #fc7703;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.jobmodel-btn-primary:hover {
+    background: #e66b02;
+}
+
+.jobmodel-btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.jobmodel-btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* 1. The Full-Screen Dark Overlay */
+.jobmodel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75); /* Darker background for better focus */
+    backdrop-filter: blur(5px); /* Modern blur effect for the background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensures it stays above everything else */
+    padding: 20px;
+}
+
+/* 2. The Modal Container (The Box) */
+.jobmodel-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh; /* Prevents it from going off-screen on small devices */
+    border-radius: 16px;
+    position: relative;
+    overflow-y: auto; /* Allows scrolling inside the modal if content is long */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: jobmodel-fade-up 0.3s ease-out;
+}
+
+/* 3. The Close Button (Floating Top Right) */
+.jobmodel-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #f0f0f0;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: #333;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.jobmodel-close-btn:hover {
+    background: #e0e0e0;
+    color: #fc7703;
+}
+
+/* 4. Smooth Animation */
+@keyframes jobmodel-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 5. Custom Scrollbar for the Modal */
+.jobmodel-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.jobmodel-modal::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 0 16px 16px 0;
+}
+
+.jobmodel-modal::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.jobmodel-modal::-webkit-scrollbar-thumb:hover {
+    background: #fc7703;
 }
 
 /* Responsiveness */

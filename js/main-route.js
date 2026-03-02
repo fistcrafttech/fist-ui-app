@@ -1,4 +1,4 @@
-var app = angular.module("fistApp", ["ui.router", "oc.lazyLoad"]);
+var app = angular.module("fistApp", ["ui.router", "oc.lazyLoad","ngSanitize", "ngMaterial","ngAria","ngAnimate"]);
 
 app.run(function($transitions, $state, authService) {
   
@@ -131,12 +131,12 @@ app.config(function($stateProvider, $urlRouterProvider) {
     .state("dashboard.careerSearch", {
       url: "/careers/career-search",
       templateUrl: "views/careers/careerSearch.html",
-      controller: "dashboardController",  
+      controller: "careerSearchController",  
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
             "/css/careers/careerSearch.css",
-            "/js/controllers/dashBoardController.js"
+            "/js/controllers/careerSearchController.js"
           ]);
         }
       }

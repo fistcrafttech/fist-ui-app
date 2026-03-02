@@ -1,0 +1,47 @@
+<article class="jobmodel-card">
+    <div class="jobmodel-card-header">
+        <div class="jobmodel-brand-section">
+            <img ng-if="job.thumbnail" ng-src="{{job.thumbnail}}" class="jobmodel-logo" alt="{{job.company_name}} logo">
+            <div ng-if="!job.thumbnail" 
+                 class="jobmodel-logo-placeholder" 
+                 ng-style="{'background-color': getCompanyColor(job.company_name)}">
+                {{job.company_name.charAt(0)}}
+            </div>
+            <div class="jobmodel-title-group">
+                <h2 class="jobmodel-title">{{job.title}}</h2>
+                <h3 class="jobmodel-company">{{job.company_name}}    <span class="jobmodel-tag">{{job.detected_extensions.schedule_type || 'New Opening'}}</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="jobmodel-body">
+        <p class="jobmodel-description" ng-bind-html="job.description">  </p>
+        
+        <div class="jobmodel-meta-grid">
+            <div class="jobmodel-meta-item">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+                {{job.location}}
+            </div>
+            <div class="jobmodel-meta-item">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" fill="currentColor"/><path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="currentColor"/></svg>
+                {{job.detected_extensions.posted_at}}
+            </div>
+            <div class="jobmodel-meta-item">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" fill="currentColor"/></svg>
+                {{job.via}}
+            </div>
+        </div>
+    </div>
+
+    <div class="jobmodel-footer">
+        <h4 class="jobmodel-apply-title">Available Apply Options:</h4>
+        <div class="jobmodel-apply-grid">
+            <a ng-repeat="applyLink in job.apply_options" 
+               ng-href="{{applyLink.link}}" 
+               target="_blank" 
+               class="jobmodel-btn-primary">
+                Apply on {{applyLink.title}}
+            </a>
+        </div>
+    </div>
+</article>
