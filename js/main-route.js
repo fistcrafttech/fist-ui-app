@@ -1,4 +1,4 @@
-var app = angular.module("fistApp", ["ui.router", "oc.lazyLoad","ngSanitize", "ngMaterial","ngAria","ngAnimate"]);
+var app = angular.module("fistApp", ["ui.router", "oc.lazyLoad"]);
 
 app.run(function($transitions, $state, authService) {
   
@@ -38,8 +38,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/style.css",
-            "/js/controllers/loginController.js"
+            "css/style.css",
+            "js/controllers/loginController.js"
           ]);
         }
       }
@@ -53,8 +53,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/style.css",
-            "/js/controllers/loginController.js"
+            "css/style.css",
+            "js/controllers/loginController.js"
           ]);
         }
       }
@@ -68,8 +68,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/layout.css",
-            "/js/controllers/dashBoardController.js"
+            "css/layout.css",
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
@@ -81,8 +81,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/layout.css",
-            "/js/controllers/dashBoardController.js"
+            "css/layout.css",
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
@@ -94,7 +94,7 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/js/controllers/dashBoardController.js"
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
@@ -107,8 +107,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/profile/edit-profile.css",
-            "/js/controllers/dashBoardController.js"
+            "css/profile/edit-profile.css",
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
@@ -121,8 +121,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/user/user-dashboard.css",
-            "/js/controllers/dashBoardController.js"
+            "css/user/user-dashboard.css",
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
@@ -131,12 +131,12 @@ app.config(function($stateProvider, $urlRouterProvider) {
     .state("dashboard.careerSearch", {
       url: "/careers/career-search",
       templateUrl: "views/careers/careerSearch.html",
-      controller: "careerSearchController",  
+      controller: "dashboardController",  
       resolve: {
         loadFiles: function($ocLazyLoad) {
           return $ocLazyLoad.load([
-            "/css/careers/careerSearch.css",
-            "/js/controllers/careerSearchController.js"
+            "css/careers/careerSearch.css",
+            "js/controllers/dashBoardController.js"
           ]);
         }
       }
