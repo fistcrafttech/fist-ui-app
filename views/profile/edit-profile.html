@@ -47,17 +47,17 @@
 
             <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" value="{{loginProfile.user.identity.email}}" disabled>
+                <input type="email" ng-model="userDetails.email" value="{{userDetails.email}}" disabled>
             </div>
 
             <div class="form-group">
                 <label>First Name</label>
-                <input type="text" value="{{loginProfile.user.identity.firstName}}" >
+                <input type="text" ng-model ="userDetails.firstname" value="{{userDetails.firstname}}" >
             </div>
 
             <div class="form-group">
                 <label>Last Name</label>
-                <input type="text" value="{{loginProfile.user.identity.lastName}}">
+                <input type="text" ng-model="userDetails.lastname" value="{{userDetails.lastname}}">
             </div>
 
             <div class="form-group ">
@@ -67,48 +67,48 @@
             
             <div class="form-group">
                 <label>Date Of Birth</label>
-                <input type="date" value="{{loginProfile.user.identity.dateOfBirth}}" >
+                <input type="date" ng-model="userDetails.yearofbirth" value="{{userDetails.yearofbirth}}" >
             </div>
 
             <div class="form-group">
                 <label>City</label>
-                <input type="text" value="{{loginProfile.user.location.city}}" >
+                <input type="text" ng-model="userDetails.city" value="{{userDetails.city}}" >
             </div>
 
             <div class="form-group">
                 <label>State</label>
-                <input type="text" value="{{loginProfile.user.location.state}}" >
+                <input type="text" ng-model="userDetails.state" value="{{userDetails.state}}" >
             </div>
 
             <div class="form-group">    
                 <label>Country</label>
-                <input type="text" value="{{loginProfile.user.location.country}}" >
+                <input type="text" ng-model="userDetails.country" value="{{userDetails.country}}" >
             </div><br>
 
 
             <div class="form-group">
                 <label>Highest Level Of Education</label>
-                <input type="text" value="{{loginProfile.user.educationAndWork.highestEducation}}" >
+                <input type="text" ng-model="userDetails.highestlevelofeducation" value="{{userDetails.highestlevelofeducation}}" >
             </div>  
 
             <div class="form-group">
                 <label>Field Of Study</label>
-                <input type="text" value="{{loginProfile.user.educationAndWork.fieldOfStudy}}" >
+                <input type="text" ng-model="userDetails.fieldofstudy" value="{{userDetails.fieldofstudy}}" >
             </div>
 
             <div class="form-group">
                 <label>Current Occupation</label>
-                <input type="text" value="{{loginProfile.user.educationAndWork.currentOccupation}}" >
+                <input type="text" ng-model="userDetails.currentoccupation" value="{{userDetails.currentoccupation}}" >
             </div>
 
             <div class="form-group">
                 <label>Industry</label>
-                <input type="text" value="{{loginProfile.user.educationAndWork.industry}}" >
+                <input type="text" ng-model="userDetails.industry" value="{{userDetails.industry}}" >
             </div>
 
             <div class="form-group">
                 <label>Years Of Experience</label>
-                <input type="number" value="{{loginProfile.user.educationAndWork.yearsOfExperience}}" >
+                <input type="number" ng-model="userDetails.yearsofexperience" value="{{userDetails.yearsofexperience}}" >
             </div>
 
             
@@ -137,7 +137,7 @@
         <!-- Footer Actions -->
         <div class="card-footer">
             <button class="btn-cancel">Cancel</button>
-            <button class="btn-primary">Save Changes</button>
+            <button class="btn-primary" ng-click="updateUserData()">Save Changes</button>
         </div>
 
     </div>

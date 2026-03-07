@@ -1,0 +1,64 @@
+# to concise the db names and arn keys to define in each lamda added the keys in PARAMETER STORE and using the values in teh lambda by giving permissions to read from the PARAMETER STORE
+
+# Keys added in PARAMETER STORE
+
+# /fistcraft/db_name     -> fistcraft
+# /fistcraft/resource_arn   -> arn:aws:rds:ap-south-1:605134453611:cluster:fistcraft
+# /fistcraft/secret_arn   -> arn:aws:secretsmanager:ap-south-1:605134453611:secret:fistcrafttechnologies_scr-y1CuY0
+
+
+
+
+
+# Added permissions for the lambda in 
+#  1. IAM Role of the lambda to read from the PARAMETER STORE
+    # lamda -> configuration -> permissions -> role -> add permissions and added below json which gives the ability to read from the PARAMETER STORE to the lambda
+
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				"ssm:GetParameters",
+				"ssm:GetParameter"
+			],
+			"Resource": "arn:aws:ssm:ap-south-1:605134453611:parameter/fistcraft/*"
+		}
+	]
+}
+
+
+
+
+#  To read the values in the lambda we are using the below code snippet in the lambda function which reads the values from the PARAMETER STORE and uses it to connect to the database
+
+ssm = boto3.client('ssm', region_name="ap-south-1")
+rds_client = boto3.client("rds-data", region_name="ap-south-1")
+
+def get_config():
+    # """Fetches global database config from SSM Parameter Store"""
+    response = ssm.get_parameters(
+        Names=[
+            '/fistcraft/resource_arn',
+            '/fistcraft/secret_arn',
+            '/fistcraft/db_name'
+        ],
+        WithDecryption=True
+    )
+    # Map the results into a dictionary for easy access
+    return {p['Name']: p['Value'] for p in response['Parameters']}
+
+def lambda_handler(event, context):
+    try:
+        # 1. Get shared configuration
+        config = get_config()
+        resource_arn = config.get('/fistcraft/resource_arn')
+        secret_arn = config.get('/fistcraft/secret_arn')
+        database = config.get('/fistcraft/db_name')
+
+
+
+#  as the aws cors is blocking the post request i enabled cors for post in the api gateway
+
+

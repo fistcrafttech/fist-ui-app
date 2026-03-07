@@ -1,0 +1,260 @@
+# import boto3
+# import json
+# import datetime
+
+# # RDS Data API client
+# client = boto3.client("rds-data", region_name="ap-south-1")
+
+# # Configuration
+# DATABASE = "fistcraft"
+# SECRET_ARN = "arn:aws:secretsmanager:ap-south-1:605134453611:secret:fistcrafttechnologies_scr-y1CuY0"
+# RESOURCE_ARN = "arn:aws:rds:ap-south-1:605134453611:cluster:fistcraft"
+
+# def lambda_handler(event, context):
+#     try:
+#         # 1️⃣ Check if 'users' table exists
+#         check_table_sql = """
+#         SELECT table_name
+#         FROM information_schema.tables
+#         WHERE table_schema='public' AND table_name='users';
+#         """
+#         table_check = client.execute_statement(
+#             resourceArn=RESOURCE_ARN,
+#             secretArn=SECRET_ARN,
+#             database=DATABASE,
+#             sql=check_table_sql
+#         )
+
+#         if not table_check['records']:
+#             print("Table 'public.users' not found. Creating...")
+#             create_table_sql = """
+#             CREATE TABLE public.users (
+#                 userid SERIAL PRIMARY KEY,
+#                 email VARCHAR(255) NOT NULL UNIQUE,
+#                 firstname VARCHAR(100),
+#                 lastname VARCHAR(100),
+#                 city VARCHAR(100),
+#                 state VARCHAR(100),
+#                 country VARCHAR(100),
+#                 highestlevelofeducation VARCHAR(150),
+#                 fieldofstudy VARCHAR(150),
+#                 currentoccupation VARCHAR(150),
+#                 industry VARCHAR(150),
+#                 yearsofexperience VARCHAR(50),
+#                 createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+#             );
+#             """
+#             client.execute_statement(
+#                 resourceArn=RESOURCE_ARN,
+#                 secretArn=SECRET_ARN,
+#                 database=DATABASE,
+#                 sql=create_table_sql
+#             )
+#             print("Table 'public.users' created successfully.")
+
+#         # 2️⃣ Sample user data
+#         user = {
+#             "email": "sample.user@example.com",
+#             "first_name": "Sample",
+#             "last_name": "User",
+#             "city": "Mumbai",
+#             "state": "Maharashtra",
+#             "country": "India",
+#             "highest_education": "Bachelor's",
+#             "field_of_study": "Computer Science",
+#             "current_occupation": "Software Engineer",
+#             "industry": "IT",
+#             "years_of_experience": "5"
+#         }
+
+#         # 3️⃣ Insert SQL
+#         insert_sql = """
+#         INSERT INTO public.users (
+#             email, firstname, lastname,  city, state, country,
+#             highestlevelofeducation, fieldofstudy, currentoccupation, industry, yearsofexperience, createdat
+#         ) VALUES (
+#             :email, :first_name, :last_name,  :city, :state, :country,
+#             :highest_education, :field_of_study, :current_occupation, :industry, :years_of_experience, :created_at
+#         )
+#         """
+
+#         parameters = [
+#             {"name": "email", "value": {"stringValue": user["email"]}},
+#             {"name": "first_name", "value": {"stringValue": user["first_name"]}},
+#             {"name": "last_name", "value": {"stringValue": user["last_name"]}},
+#             {"name": "city", "value": {"stringValue": user["city"]}},
+#             {"name": "state", "value": {"stringValue": user["state"]}},
+#             {"name": "country", "value": {"stringValue": user["country"]}},
+#             {"name": "highest_education", "value": {"stringValue": user["highest_education"]}},
+#             {"name": "field_of_study", "value": {"stringValue": user["field_of_study"]}},
+#             {"name": "current_occupation", "value": {"stringValue": user["current_occupation"]}},
+#             {"name": "industry", "value": {"stringValue": user["industry"]}},
+#             {"name": "years_of_experience", "value": {"stringValue": user["years_of_experience"]}},
+#             {"name": "created_at", "value": {"stringValue": datetime.datetime.utcnow().isoformat()}}
+#         ]
+
+#         response = client.execute_statement(
+#             resourceArn=RESOURCE_ARN,
+#             secretArn=SECRET_ARN,
+#             database=DATABASE,
+#             sql=insert_sql,
+#             parameters=parameters
+#         )
+
+#         print("Insert response:", response)
+#         return {"statusCode": 200, "body": json.dumps("User inserted successfully!")}
+
+#     except Exception as e:
+#         print("Error:", str(e))
+#         return {"statusCode": 500, "body": str(e)}
+
+
+
+
+
+# import boto3
+# import json
+
+# client = boto3.client("rds-data", region_name="ap-south-1")
+
+# DATABASE = "fistcraft"
+# SECRET_ARN = "arn:aws:secretsmanager:ap-south-1:605134453611:secret:fistcrafttechnologies_scr-y1CuY0"
+# RESOURCE_ARN = "arn:aws:rds:ap-south-1:605134453611:cluster:fistcraft"
+
+# def lambda_handler(event, context):
+#     try:
+#         # Check all tables in public schema
+#         list_tables_sql = """
+#         SELECT table_schema, table_name
+#         FROM information_schema.tables
+#         WHERE table_schema = 'public';
+#         """
+#         tables = client.execute_statement(
+#             resourceArn=RESOURCE_ARN,
+#             secretArn=SECRET_ARN,
+#             database=DATABASE,
+#             sql=list_tables_sql
+#         )
+        
+#         table_list = [record[1]['stringValue'] for record in tables['records']]
+#         print("Tables visible to Lambda:", table_list)
+        
+#         return {"statusCode": 200, "body": json.dumps(table_list)}
+    
+#     except Exception as e:
+#         print("Error:", str(e))
+#         return {"statusCode": 500, "body": str(e)}
+
+
+
+
+import boto3
+import json
+import datetime
+
+# RDS Data API client
+client = boto3.client("rds-data", region_name="ap-south-1")
+
+# Configuration
+DATABASE = "fistcraft"
+SECRET_ARN = "arn:aws:secretsmanager:ap-south-1:605134453611:secret:fistcrafttechnologies_scr-y1CuY0"
+RESOURCE_ARN = "arn:aws:rds:ap-south-1:605134453611:cluster:fistcraft"
+
+def lambda_handler(event, context):
+    try:
+        # 1️⃣ Check if 'users' table exists
+        check_table_sql = """
+        SELECT table_name
+        FROM information_schema.tables
+        WHERE table_schema='public' AND table_name='users';
+        """
+        table_check = client.execute_statement(
+            resourceArn=RESOURCE_ARN,
+            secretArn=SECRET_ARN,
+            database=DATABASE,
+            sql=check_table_sql
+        )
+
+        if not table_check['records']:
+            print("Table 'public.users' not found. Creating...")
+            create_table_sql = """
+            CREATE TABLE public.users (
+                userid SERIAL PRIMARY KEY,
+                email VARCHAR(255) NOT NULL UNIQUE,
+                firstname VARCHAR(100),
+                lastname VARCHAR(100),
+                city VARCHAR(100),
+                state VARCHAR(100),
+                country VARCHAR(100),
+                highestlevelofeducation VARCHAR(150),
+                fieldofstudy VARCHAR(150),
+                currentoccupation VARCHAR(150),
+                industry VARCHAR(150),
+                yearsofexperience VARCHAR(50),
+                createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+            """
+            client.execute_statement(
+                resourceArn=RESOURCE_ARN,
+                secretArn=SECRET_ARN,
+                database=DATABASE,
+                sql=create_table_sql
+            )
+            print("Table 'public.users' created successfully.")
+
+        # 2️⃣ Sample user data
+        user = {
+            "email": "sample.user@example.com",
+            "firstname": "Sample",
+            "lastname": "User",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "country": "India",
+            "highestlevelofeducation": "Bachelor's",
+            "fieldofstudy": "Computer Science",
+            "currentoccupation": "Software Engineer",
+            "industry": "IT",
+            "yearsofexperience": "5"
+        }
+
+        # 3️⃣ Insert SQL with timestamp cast
+        insert_sql = """
+        INSERT INTO public.users (
+            email, firstname, lastname, city, state, country,
+            highestlevelofeducation, fieldofstudy, currentoccupation, industry, yearsofexperience, createdat
+        ) VALUES (
+            :email, :firstname, :lastname, :city, :state, :country,
+            :highestlevelofeducation, :fieldofstudy, :currentoccupation, :industry, :yearsofexperience, :createdat::timestamp
+        )
+        """
+
+        # 4️⃣ Parameters
+        parameters = [
+            {"name": "email", "value": {"stringValue": user["email"]}},
+            {"name": "firstname", "value": {"stringValue": user["firstname"]}},
+            {"name": "lastname", "value": {"stringValue": user["lastname"]}},
+            {"name": "city", "value": {"stringValue": user["city"]}},
+            {"name": "state", "value": {"stringValue": user["state"]}},
+            {"name": "country", "value": {"stringValue": user["country"]}},
+            {"name": "highestlevelofeducation", "value": {"stringValue": user["highestlevelofeducation"]}},
+            {"name": "fieldofstudy", "value": {"stringValue": user["fieldofstudy"]}},
+            {"name": "currentoccupation", "value": {"stringValue": user["currentoccupation"]}},
+            {"name": "industry", "value": {"stringValue": user["industry"]}},
+            {"name": "yearsofexperience", "value": {"stringValue": user["yearsofexperience"]}},
+            {"name": "createdat", "value": {"stringValue": datetime.datetime.utcnow().isoformat(sep=' ', timespec='seconds')}}
+        ]
+
+        response = client.execute_statement(
+            resourceArn=RESOURCE_ARN,
+            secretArn=SECRET_ARN,
+            database=DATABASE,
+            sql=insert_sql,
+            parameters=parameters
+        )
+
+        print("Insert response:", response)
+        return {"statusCode": 200, "body": json.dumps("User inserted successfully!")}
+
+    except Exception as e:
+        print("Error:", str(e))
+        return {"statusCode": 500, "body": str(e)}

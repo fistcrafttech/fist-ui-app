@@ -2,9 +2,49 @@ var app = angular.module("fistApp");
 app.controller("dashboardController", function($scope,$state,$http) {
     console.info("Dashboard Controller Loaded");
     $scope.user = JSON.parse(localStorage.getItem("user"));
-
+    $scope.userId = JSON.parse(localStorage.getItem("userId"));
     $scope.goToProfile=function(){
         $state.go("dashboard.editProfile");
+    }
+
+    function fetchUserDetails(){
+      var payload = {
+          email: $scope.user.email,
+          userid: $scope.userId,
+          fetchUserDetails:true
+      };
+
+      var apiEndpoint = "https://axl6icoqul.execute-api.ap-south-1.amazonaws.com/fistcraft_v2/user";
+
+      $http.post(apiEndpoint, payload)
+        .then(function(response) {
+          $scope.userDetails=response.data.userData;
+
+            
+        })
+        .catch(function(err) {
+            console.error("unable to fetch the user data", err);
+        });
+
+    }
+
+    if($state.current.name==="dashboard.editProfile"){
+      fetchUserDetails();
+    }
+
+    $scope.updateUserData=function(){
+      var apiEndpoint = "https://axl6icoqul.execute-api.ap-south-1.amazonaws.com/fistcraft_v2/user";
+      var payload=$scope.userDetails;
+      payload.updateUserDetails=true;
+
+      $http.post(apiEndpoint,payload )
+        .then(function(response) {
+         
+            
+        })
+        .catch(function(err) {
+            console.error("unable to fetch the user data", err);
+        });
     }
 
     $scope.loginProfile={
