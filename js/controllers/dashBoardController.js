@@ -39,12 +39,26 @@ app.controller("dashboardController", function($scope,$state,$http) {
 
       $http.post(apiEndpoint,payload )
         .then(function(response) {
-         
-            
+           showToast("User Data Updated Successfully!");
         })
         .catch(function(err) {
             console.error("unable to fetch the user data", err);
         });
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-success';
+        toast.innerText = message;
+    
+        document.body.appendChild(toast);
+    
+        setTimeout(() => {
+            toast.classList.add('hide'); 
+            toast.addEventListener('transitionend', () => {
+                toast.remove();
+            });
+        }, 3000);
     }
 
     $scope.loginProfile={
