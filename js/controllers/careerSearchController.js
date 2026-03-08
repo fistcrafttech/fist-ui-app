@@ -67,7 +67,7 @@ app.controller("careerSearchController", function($scope,$state,$http,$sce) {
 
     $scope.openJobDetail = function(job) {
         $scope.job = job; 
-        $scope.popupTemplate = "/views/careers/models/careerSearch-model.html"; 
+        $scope.popupTemplate = "views/careers/models/careerSearch-model.html"; 
         $scope.isPopupOpen = true;
     };
 
