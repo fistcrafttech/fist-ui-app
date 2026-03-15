@@ -1,0 +1,71 @@
+<div class="explore-container" ng-if="selectedJob">
+    <button class="btn-back" ng-click="backToList()">← Back to Jobs</button>
+
+    <div class="content-body">
+        <h2 class="job-title-header">{{selectedJob.roleDetails.roleName}}</h2>
+
+        <div class="info-grid">
+            <p><strong>Industry :</strong> {{selectedJob.roleDetails.industry}}</p>
+            <p><strong>Functional Area:</strong> {{selectedJob.roleDetails.functionalArea}}</p>
+            <div class="description-box">
+                <p><strong>Description :</strong> {{selectedJob.roleDetails.description}}</p>
+            </div>
+            <p><strong>Technical Skills Needs :</strong> {{selectedJob.roleDetails.skills.technical}}</p>
+            <p><strong>Functional Skills Needed :</strong> {{selectedJob.roleDetails.skills.functional}}</p>
+            <p><strong>Soft Skills :</strong> {{selectedJob.roleDetails.skills.soft}}</p>
+            <p><strong>Tools & Technologies :</strong> {{selectedJob.roleDetails.skills.technical}}</p> 
+            <p><strong>Scope of Impact :</strong> Collaboration, Team</p>
+        </div>
+
+        <div class="section-wrapper" ng-if="selectedJob.trendingJobs.length > 0">
+            <h3 class="section-title">Current Trending Jobs</h3>
+            <div class="table-responsive">
+                <table class="trending-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Location</th>
+                            <th>Company</th>
+                            <th>Skills Needed</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="trending in selectedJob.trendingJobs">
+                            <td>{{trending.title}}</td>
+                            <td>{{trending.location}}</td>
+                            <td>{{trending.company}}</td>
+                            <td>{{trending.skills}}</td>
+                            <td>{{trending.source}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-wrapper">
+            <h3 class="section-title">Path Ways</h3>
+            <div class="table-responsive">
+                <table class="pathways-table">
+                    <thead>
+                        <tr>
+                            <th>Pathway name</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="path in selectedJob.pathways">
+                            <td><a href="#">{{path.name}}</a></td>
+                            <td>{{path.description}}</td>
+                            <td><a href="#" class="action-link">Add / View</a></td>
+                        </tr>
+                        <tr ng-if="selectedJob.pathways.length === 0">
+                            <td colspan="3" style="text-align:center;">No pathways available for this role yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

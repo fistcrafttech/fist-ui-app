@@ -62,3 +62,118 @@ def lambda_handler(event, context):
 #  as the aws cors is blocking the post request i enabled cors for post in the api gateway
 
 
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE CareerRoles (
+    CareerRoleID INT PRIMARY KEY,
+    Industry VARCHAR(255),
+    FunctionalArea VARCHAR(255),
+    RoleName VARCHAR(255),
+    Description TEXT, -- Using TEXT for 'Long String'
+    SpecializedRole VARCHAR(255),
+    TechnicalSkills TEXT, -- Grouped skills for efficiency
+    FunctionalSkills TEXT,
+    SoftSkills TEXT,
+    ScopeOfImpact TEXT,
+    ExperienceInYearsMin INT, -- Changing from String to INT for data integrity
+    ExperienceInYearsMax INT, -- Changing from String to INT for data integrity
+    PossibleCareerTransitions TEXT
+);
+
+CREATE TABLE TrendingJobs (
+    JobID INT PRIMARY KEY,
+    CareerRoleID INT,
+    JobTitle VARCHAR(255),
+    Description TEXT, -- Using TEXT for 'Long String'
+    Location VARCHAR(255),
+    Company VARCHAR(255),
+    SkillsRequired TEXT, -- Grouped skills for simplicity
+    Source VARCHAR(255),
+    FOREIGN KEY (CareerRoleID) REFERENCES CareerRoles(CareerRoleID)
+);
+
+
+CREATE TABLE Pathways (
+    PathwayID INT PRIMARY KEY,
+    CareerRoleID INT,
+    PathwayName VARCHAR(255),
+    Description TEXT, -- Using TEXT for 'Long String'
+    FOREIGN KEY (CareerRoleID) REFERENCES CareerRoles(CareerRoleID)
+);
+
+
+
+SELECT schemaname, tablename 
+FROM pg_catalog.pg_tables 
+WHERE schemaname NOT IN ('pg_catalog', 'information_schema');
+
+
+INSERT INTO CareerRoles (
+    CareerRoleID, Industry, FunctionalArea, RoleName, Description, 
+    SpecializedRole, TechnicalSkills, FunctionalSkills, SoftSkills, 
+    ScopeOfImpact, ExperienceInYearsMin, ExperienceInYearsMax, PossibleCareerTransitions
+) VALUES
+(1, 'IT', 'Engineering', 'Software Engineer', 'Develops software applications', 'Backend Engineer', 'Programming', 'System design; Debugging', 'Collaboration; Problem-solving', 'Team', 1, 3, 'Mid Software Engineer; Cloud Engineer'),
+(2, 'IT', 'Engineering', 'Software Engineer', 'Develops software applications', 'Frontend Engineer', 'Programming', 'UI Design; Code review', 'Creativity; Communication', 'Team', 1, 3, 'Mid Software Engineer; UX Engineer'),
+(3, 'IT', 'Data & Analytics', 'Data Analyst', 'Analyzes business data', 'Business Data Analyst', 'Programming, Analysis', 'Reporting; Stakeholder Analysis', 'Analytical thinking; Presentation', 'Team', 1, 3, 'Senior Data Analyst; Data Scientist'),
+(4, 'IT', 'Data & Analytics', 'Data Analyst', 'Analyzes operational data', 'Operations Data Analyst', 'Programming', 'Process Optimization; KPI Monitoring', 'Critical thinking; Communication', 'Team', 1, 3, 'Senior Data Analyst; Analytics Manager'),
+(5, 'IT', 'Engineering', 'Cloud Engineer', 'Designs cloud infrastructure', 'AWS Cloud Engineer', 'Programming', 'Infrastructure Planning; Monitoring', 'Documentation; Collaboration', 'Department', 3, 6, 'Cloud Architect; DevOps Lead'),
+(6, 'Finance', 'Finance & Accounting', 'Financial Analyst', 'Prepares financial reports', 'FP&A Analyst', 'Programming', 'Forecasting; Budgeting', 'Business acumen; Attention to detail', 'Team', 1, 3, 'Senior Financial Analyst; Finance Manager'),
+(7, 'Finance', 'Risk & Compliance', 'Risk Manager', 'Identifies organizational risks', 'Enterprise Risk Manager', 'Programming', 'Risk Assessment; Compliance', 'Decision-making; Communication', 'Organization', 5, 10, 'Head of Risk; CRO'),
+(8, 'Finance', 'Risk & Compliance', 'Compliance Officer', 'Ensures regulatory compliance', 'Financial Compliance Analyst', 'Programming', 'Auditing; Reporting', 'Ethical judgment; Communication', 'Department', 3, 6, 'Senior Compliance Officer; Risk Manager'),
+(9, 'Healthcare', 'Clinical Services', 'Medical Technician', 'Performs lab tests', 'Medical Lab Technician', 'Programming', 'Sample Handling; Quality Control', 'Precision; Ethics', 'Department', 1, 4, 'Senior Lab Technician; Lab Manager'),
+(10, 'Healthcare', 'Administration', 'Hospital Administrator', 'Manages hospital operations', 'Healthcare Operations Manager', 'Programming', 'Operations Management', 'Leadership; Negotiation', 'Organization', 5, 10, 'COO; Healthcare Director'),
+(11, 'Manufacturing', 'Engineering', 'Mechanical Engineer', 'Designs mechanical systems', 'Product Design Engineer', 'Programming', 'Product Testing; Manufacturing Process', 'Creativity; Teamwork', 'Team', 1, 3, 'Senior Mechanical Engineer; Engineering Manager'),
+(12, 'Manufacturing', 'Operations', 'Production Supervisor', 'Oversees production', 'Plant Operations Supervisor', 'Programming', 'Workforce Management; Optimization', 'Leadership; Conflict Resolution', 'Department', 4, 8, 'Plant Manager; Operations Manager'),
+(13, 'Marketing', 'Marketing', 'Marketing Specialist', 'Executes marketing campaigns', 'Digital Marketing Specialist', 'Programming', 'Campaign Management; Content Strategy', 'Creativity; Adaptability', 'Team', 1, 3, 'Marketing Manager; Growth Lead'),
+(14, 'Marketing', 'Marketing', 'Brand Manager', 'Manages brand identity', 'Luxury Brand Manager', 'Programming', 'Strategy; Campaign Planning', 'Creativity; Communication', 'Department', 3, 6, 'Senior Brand Manager; Marketing Director'),
+(15, 'Sales', 'Sales', 'Sales Executive', 'Sells products to clients', 'Key Account Manager', 'Programming', 'Pipeline Management; Negotiation', 'Persuasion; Relationship Building', 'Team', 1, 3, 'Senior Sales Executive; Sales Manager'),
+(16, 'Sales', 'Sales', 'Business Development Rep', 'Identifies new business opportunities', 'Enterprise BDR', 'Programming', 'Prospecting; Lead Generation', 'Communication; Networking', 'Team', 1, 3, 'Sales Executive; Account Manager'),
+(17, 'HR', 'Human Resources', 'HR Specialist', 'Manages HR processes', 'Talent Acquisition Specialist', 'Programming', 'Interviewing; Employer Branding', 'Judgment; Networking', 'Department', 1, 3, 'HR Manager; Talent Lead'),
+(18, 'HR', 'Human Resources', 'Learning & Development Specialist', 'Develops training programs', 'Corporate Trainer', 'Programming', 'Program Development; Coaching', 'Communication; Facilitation', 'Department', 3, 6, 'L&D Manager; HR Manager'),
+(19, 'IT', 'Engineering', 'DevOps Engineer', 'Manages CI/CD pipelines', 'Cloud DevOps Engineer', 'Programming', 'Deployment Automation; Monitoring', 'Problem-solving; Collaboration', 'Team', 3, 6, 'Senior DevOps Engineer; Cloud Architect'),
+(20, 'IT', 'Engineering', 'Security Analyst', 'Protects systems from threats', 'Cybersecurity Analyst', 'Programming', 'Risk Assessment; Incident Response', 'Critical thinking; Communication', 'Department', 3, 6, 'Senior Security Analyst; Security Manager');
+
+
+
+INSERT INTO Pathways (
+    PathwayID, 
+    CareerRoleID, 
+    PathwayName, 
+    Description
+) VALUES
+('1', 1, 'Backend Engineer using Java', 'Backend Engineer using Java (Estimated Duration: 10 Hrs)'),
+('2', 1, 'Backend Engineer using Python', 'Backend Engineer using Python (Estimated Duration: 8 Hrs)'),
+('3', 2, 'Backend Engineer using NodeJS', 'Backend Engineer using NodeJS (Estimated Duration: 11 Hrs)');
+
+
+
+INSERT INTO TrendingJobs (
+    JobID, 
+    CareerRoleID, 
+    JobTitle, 
+    Description, 
+    Location, 
+    Company, 
+    SkillsRequired, 
+    Source
+) VALUES
+(1, 1, 'Backend Engineer', 'Backend Engineer to perform engineering', 'Hyderabad', 'FISTCraft', 'Java, AWS', 'Indeed'),
+(2, 1, 'Backend Engineer', 'Backend Engineer to do development', 'Hyderabad', 'Google', 'Python, Google Cloud', 'LinkedIn'),
+(3, 1, 'Backend Engineer', 'Backend Engineer with Oracle', 'Hyderabad', 'Infosys', 'Java, AWS', 'Naukri');
+
+
+
+
+
+
+
+

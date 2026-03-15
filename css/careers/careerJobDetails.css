@@ -1,0 +1,158 @@
+.explore-container {
+    padding: 20px;
+    background-color: #fff;
+    color: #333;
+    margin: 0 auto;
+}
+
+/* Search Bar Area */
+.search-section {
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #e0e0e0;
+    padding: 8px 15px;
+    border-radius: 4px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+
+/* Information Layout */
+.info-grid {
+    max-width: 900px;
+    margin: 20px;
+    line-height: 1.8;
+}
+
+.info-grid p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.description-box {
+    margin: 15px 0;
+}
+
+/* Table Global Styles */
+.section-wrapper {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+/* Trending Jobs Table Header (Orange) */
+.trending-table thead th {
+    background-color: #f69462; /* Matches your sidebar/header orange */
+    color: #000;
+}
+
+/* Pathways Table Header (Light Green) */
+.pathways-table thead th {
+    background-color: #e2efda;
+    color: #000;
+}
+
+.trending-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Links */
+a {
+    color: #0000ff;
+    text-decoration: underline;
+}
+
+.action-link {
+    font-weight: 500;
+}
+
+
+
+/* The Back Button Styling */
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: #64748b; /* Subtle slate color */
+    border: 1px solid #dbe2ef;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin-bottom: 24px;
+}
+
+/* Hover State: FISTCraft Orange theme */
+.btn-back:hover {
+    background-color: #f8fafc;
+    border-color: #f69462; /* Using your branding orange */
+    color: #f69462;
+    transform: translateX(-3px); /* Subtle nudge to the left */
+}
+
+/* Active/Click State */
+.btn-back:active {
+    transform: scale(0.98);
+}
+
+/* Header spacing adjustment */
+.content-body {
+    margin-top: 10px;
+}
+
+.job-title-header {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 20px;
+    border-left: 5px solid #f69462; /* Branding accent */
+    padding-left: 15px;
+    text-align: center;
+    /* margin-bottom: 25px;
+    font-size: 1.4rem;
+    font-weight: 700; */
+}
+
+@media (max-width: 768px) {
+    .info-grid {
+        padding: 0 10px;
+    }
+}

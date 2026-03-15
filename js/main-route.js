@@ -128,8 +128,8 @@ app.config(function($stateProvider, $urlRouterProvider) {
       }
     })
 
-    .state("dashboard.careerSearch", {
-      url: "/careers/career-search",
+    .state("dashboard.jobs", {
+      url: "/careers/job-details",
       templateUrl: "views/careers/careerSearch.html",
       controller: "careerSearchController",  
       resolve: {
@@ -137,6 +137,37 @@ app.config(function($stateProvider, $urlRouterProvider) {
           return $ocLazyLoad.load([
             "css/careers/careerSearch.css",
             "js/controllers/careerSearchController.js"
+          ]);
+        }
+      }
+    })
+
+    .state("dashboard.careers", {
+      url: "/careers/career-all-jobs",
+      templateUrl: "views/careers/career-jobs-card-view.html",
+      controller: "careerJobsController",  
+      resolve: {
+        loadFiles: function($ocLazyLoad) {
+          return $ocLazyLoad.load([
+            "css/careers/career-jobs-card-view.css",
+            "js/controllers/careerJobsController.js"
+          ]);
+        }
+      }
+    })
+
+    .state("dashboard.careersJob", {
+      url: "/careers/career-jobs",
+      templateUrl: "views/careers/careerJobDetails.html",
+      controller: "careerJobsController",
+      params: {
+        selectedJobData: null 
+      },
+      resolve: {
+        loadFiles: function($ocLazyLoad) {
+          return $ocLazyLoad.load([
+            "css/careers/careerJobDetails.css",
+            "js/controllers/careerJobsController.js"
           ]);
         }
       }

@@ -13,7 +13,10 @@ app.controller("loginController", function($scope,$state,$http) {
             $scope.user = result.user;
             if($scope.user) {
               console.info("Login Successful:", $scope.user);
-              addUserToDatabase();
+              // addUserToDatabase();
+
+              localStorage.setItem("user", JSON.stringify($scope.user));
+              $state.go("dashboard.userHome");
             }
           });
         })
@@ -24,7 +27,6 @@ app.controller("loginController", function($scope,$state,$http) {
 
     function addUserToDatabase(user) {
         var nameParts = $scope.user.displayName ? $scope.user.displayName.split(' ') : ['', ''];
-              
         var payload = {
             email: $scope.user.email,
             firstname: nameParts[0],
@@ -42,8 +44,7 @@ app.controller("loginController", function($scope,$state,$http) {
                   localStorage.setItem("userId",userId);
                   $scope.user.userId = userId;
                   localStorage.setItem("user", JSON.stringify($scope.user));
-                  
-                    $state.go("dashboard.userHome");
+                  $state.go("dashboard.userHome");
               
           })
           .catch(function(err) {

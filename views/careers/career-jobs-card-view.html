@@ -1,0 +1,60 @@
+<div class="job-board-container">
+    <div class="header-area">
+        <h1>Explore Opportunities</h1>
+        <div class="header-flex">
+            <p ng-if="!isLoading">Showing {{ (jobs | filter:searchQuery).length }} available career paths</p>
+            
+            <div class="search-wrapper">
+                <i class="search-icon">🔍</i>
+                <input type="text" 
+                       ng-model="searchQuery" 
+                       ng-model-options="{ debounce: 500 }" 
+                       ng-change="searchJobs(searchQuery)"
+                       placeholder="Search by role, industry, or skill..." 
+                       class="main-search-input">
+                <button class="clear-btn" ng-show="searchQuery" ng-click="searchQuery = ''">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loader-container" ng-if="isLoading">
+        <div class="spinner"></div>
+        <p>Loading opportunities...</p>
+    </div>
+
+    <div class="jobs-grid" ng-if="!isLoading">
+        <div class="job-card" ng-repeat="item in jobs">
+            <div class="card-header">
+                <span class="industry-tag">{{item.roleDetails.industry}}</span>
+                <div class="role-id">#{{item.roleDetails.roleId}}</div>
+            </div>
+            
+            <h3 class="role-name">{{item.roleDetails.roleName}}</h3>
+            <p class="functional-area">
+                <i class="icon">📁</i> {{item.roleDetails.functionalArea}}
+            </p>
+            
+            <p class="role-description">{{item.roleDetails.description}}</p>
+
+            <div class="skills-section">
+                <div class="skill-group">
+                    <strong>Technical:</strong> <span>{{item.roleDetails.skills.technical}}</span>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <span class="pathway-count" ng-if="item.pathways.length > 0">
+                    {{item.pathways.length}} Pathways Available
+                </span>
+                <span class="no-pathway" ng-if="item.pathways.length === 0">
+                    No Pathways yet
+                </span>
+                <button class="btn-view" ng-click="viewJobDetails(item)">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-results" ng-if="!isLoading && jobs.length === 0">
+        <p>No jobs found at the moment.</p>
+    </div>
+</div>
