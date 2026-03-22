@@ -1,0 +1,26 @@
+<div class="resume-builder-container">
+    <div class="builder-action-bar">
+        <div class="brand-text">FistCraft Resume Builder</div>
+        
+        <div class="center-controls">
+            <button class="tpl-btn" ng-class="{'active': selectedTemplate === 'basic'}" ng-click="selectedTemplate = 'basic'">Basic</button>
+            <button class="tpl-btn" ng-class="{'active': selectedTemplate === 'professional'}" ng-click="selectedTemplate = 'professional'">Professional</button>
+        </div>
+
+        <button class="download-btn" ng-click="exportToPDF()" ng-disabled="isExporting">
+            <span ng-if="!isExporting">Download PDF</span>
+            <span ng-if="isExporting">Preparing...</span>
+        </button>
+    </div>
+
+    <div class="editor-canvas-wrapper">
+        <div class="paper-effect" ng-class="selectedTemplate">
+            <textarea ck-editor ng-model="resumeHtml"></textarea>
+        </div>
+    </div>
+
+    <div id="print-container" style="display: none;">
+        <div id="resume-print-area" class="print-sheet" ng-class="selectedTemplate" ng-bind-html="trustAsHtml(resumeHtml)">
+        </div>
+    </div>
+</div>

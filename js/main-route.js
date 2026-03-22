@@ -173,6 +173,42 @@ app.config(function($stateProvider, $urlRouterProvider) {
       }
     })
 
+    .state("dashboard.resumeBuilder", {
+      url: "/actions/resume-builder",
+      templateUrl: "views/actions/resume-builder.html",
+      controller: "resumeBuilderController",
+      params: {
+        selectedJobData: null 
+      },
+      resolve: {
+        loadFiles: function($ocLazyLoad) {
+          return $ocLazyLoad.load([
+            "css/actions/resume-builder.css",
+            "js/controllers/actions/resumeBuilderController.js"
+          ]);
+        }
+      }
+    })
+
+    .state("dashboard.resumeBuilderNew", {
+      url: "/actions/resume-builder-new",
+      templateUrl: "views/actions/resume-builder-new.html",
+      controller: "resumeBuilderController",
+      params: {
+        selectedJobData: null 
+      },
+      resolve: {
+        loadFiles: function($ocLazyLoad) {
+          return $ocLazyLoad.load([
+            "https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js", 
+        "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
+            "css/actions/resume-builder-new.css",
+            "js/controllers/actions/resumeBuilderControllerNew.js"
+          ]);
+        }
+      }
+    })
+
     .state("settings", {
       url: "/settings",
       templateUrl: "views/settings.html"

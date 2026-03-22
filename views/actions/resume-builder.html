@@ -1,0 +1,174 @@
+<div class="resume-builder-container">
+    <div class="page-header">Build Your Resume</div>
+
+    <div class="content-body">
+        <section class="builder-section">
+            <h3>1. Choose your Template</h3>
+            <div class="template-grid">
+                <div class="template-card" ng-class="{'active': selectedTemplate === 'basic'}" ng-click="selectTemplate('basic')">
+                    <p>Basic</p>
+                    <div class="template-icon"><img src="assets/images/basicTemplate.png"></div>
+                </div>
+                <div class="template-card" ng-class="{'active': selectedTemplate === 'professional'}" ng-click="selectTemplate('professional')">
+                    <p>Professional</p>
+                    <div class="template-icon"><img src="assets/images/professionalTemplate.png"></div>
+                </div>
+                <div class="template-card" ng-class="{'active': selectedTemplate === 'creative'}" ng-click="selectTemplate('creative')">
+                    <p>Creative</p>
+                    <div class="template-icon"><img src="assets/images/creativeTemplate.png"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="builder-section">
+            <h3>2. Details you would like to Include</h3>
+            <div class="details-checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" ng-model="resumeConfig.personal"> Personal Information</label>
+                <label class="checkbox-item"><input type="checkbox" ng-model="resumeConfig.location"> Location</label>
+                <label class="checkbox-item"><input type="checkbox" ng-model="resumeConfig.work"> Work Experience</label>
+                <label class="checkbox-item"><input type="checkbox" ng-model="resumeConfig.edu"> Education</label>
+                <label class="checkbox-item"><input type="checkbox" ng-model="resumeConfig.skills"> Skills</label>
+            </div>
+        </section>
+
+        <section class="builder-section">
+            <div class="section-header-row">
+                <h3>3. Preview and Export (Click to Edit)</h3>
+                <div class="action-buttons">
+                    <button class="btn-black" ng-hide="isExporting" ng-click="previewDownload()">Preview</button>
+                    <button class="btn-black" ng-hide="!isExporting" ng-click="switchEditMode()">Enable Edit</button>
+                    <button class="btn-black" ng-click="exportToPDF()">Export PDF</button>
+                </div>
+            </div>
+
+            <div class="resume-preview-wrapper">
+                <!-- <div id="resume-canvas" class="resume-canvas" ng-class="selectedTemplate"> -->
+                    <!-- <div class="resume-inner">
+                        
+                        <div class="resume-header" ng-if="resumeConfig.personal">
+                            <div ng-hide="isExporting">
+                                <input type="text" ng-model="userDetails.firstname" class="input-name" placeholder="First Name">
+                                <input type="text" ng-model="userDetails.lastname" class="input-name" placeholder="Last Name">
+                            </div>
+                            <div ng-show="isExporting" class="print-name">
+                                {{userDetails.firstname}} {{userDetails.lastname}}
+                            </div>
+                            
+                            <div class="contact-info">
+                                <span ng-hide="isExporting">
+                                    <input type="text" ng-model="userDetails.email"> | 
+                                    <input type="text" ng-model="userDetails.city">, <input type="text" ng-model="userDetails.state">
+                                </span>
+                                <span ng-show="isExporting">
+                                    {{userDetails.email}} | {{userDetails.city}}, {{userDetails.state}}
+                                </span>
+                            </div>
+                        </div>
+                
+                        <hr class="resume-divider">
+                
+                       <div class="resume-section" ng-if="resumeConfig.work">
+                            <h4 class="section-title">EXPERIENCE</h4>
+                            <div class="experience-item">
+                                <div class="item-header">
+                                    <strong ng-hide="isExporting"><input type="text" ng-model="userDetails.currentoccupation"></strong>
+                                    <strong ng-show="isExporting">{{userDetails.currentoccupation}}</strong> 
+                                    <span class="exp-badge">{{userDetails.yearsofexperience}} Years Exp</span>
+                                </div>
+                                <div ng-hide="isExporting"><input type="text" ng-model="userDetails.industry" style="font-style: italic;"></div>
+                                <div ng-show="isExporting"><em>{{userDetails.industry}}</em></div> 
+                            </div>
+                        </div>
+                
+                        <div class="resume-section" ng-if="resumeConfig.edu">
+                            <h4 class="section-title">EDUCATION</h4>
+                            <div class="education-item">
+                                <div ng-hide="isExporting">
+                                    <input type="text" ng-model="userDetails.highestlevelofeducation" style="font-weight: 700;">
+                                    <input type="text" ng-model="userDetails.fieldofstudy">
+                                </div>
+                                <div ng-show="isExporting">
+                                    <strong>{{userDetails.highestlevelofeducation}}</strong> - {{userDetails.fieldofstudy}}
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                </div>-->
+                <div id="resume-canvas" class="template1-resume-container" ng-class="selectedTemplate">
+                    <div class="template1-sidebar">
+                        <div class="template1-profile-container" onclick="document.getElementById('imageUpload').click()">
+                            <img id="profilePic" src="https://lh3.googleusercontent.com/a/ACg8ocIge7ZpbbG7E1LnygODWg7suxaRc4PXzetrY4__Q-4Xc29_OpA=s96-c" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;">
+                            <input type="file" id="imageUpload" style="display: none;" accept="image/*" onchange="previewImage(event)">
+                        </div>
+            
+                        <div contenteditable="true">
+                            <div ng-if="resumeConfig.personal">
+                                <h2 class="template1-section-title-sidebar">Contact</h2>
+                                <p style="font-size: 13px; margin-bottom: 10px;"><strong>Email:</strong><br>{{userDetails.email}}</p>
+                                <p style="font-size: 13px; margin-bottom: 10px;"><strong>Phone:</strong><br>+91 93472 92371</p>
+                                <p style="font-size: 13px; margin-bottom: 10px;"><strong>Location:</strong><br>{{userDetails.city}}, {{userDetails.state}}</p>
+                            </div>
+            
+                            <div ng-if="resumeConfig.skills">
+                                <h2 class="template1-section-title-sidebar" style="margin-top: 40px;">Skills</h2>
+                                <ul class="template1-skill-list">
+                                    <li>✔ AngularJS / Java</li>
+                                    <li>✔ Spring Boot / SQL</li>
+                                    <li>✔ UI/UX Development</li>
+                                    <li>✔ API Integration</li>
+                                    <li>✔ Fabric.js Expert</li>
+                                </ul>
+                            </div>
+                            <div ng-if="resumeConfig.edu">
+                                <h2 class="template1-section-title-sidebar" style="margin-top: 40px;">Education</h2>
+                                <p style="font-size: 13px; margin-bottom: 5px;"><strong>{{userDetails.highestlevelofeducation}} in {{userDetails.fieldofstudy}}</strong></p>
+                                <p style="font-size: 12px; color: #bdc3c7;">JNTU University<br>2020 - 2024</p>
+                            </div>                            
+                        </div>
+                    </div>
+            
+                    <div class="template1-main-content" contenteditable="true">
+                        <header style="margin-bottom: 40px;">
+                            <h1 style="font-size: 36px; margin: 0; color: #1a2a44; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">{{userDetails.firstname}} {{userDetails.lastName}}</h1>
+                            <h3 style="font-size: 18px; margin: 5px 0 0; color: #fc7703; font-weight: 600;">Software Developer</h3>
+                            <p style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: #666;">
+                                Innovative Software Developer at NextEducation with a passion for building scalable web applications. Expert in modern JavaScript frameworks and backend systems.
+                            </p>
+                        </header>
+
+                        <div ng-if="resumeConfig.work">
+                            <h2 class="template1-section-title-main">
+                                <span class="template1-accent-square"></span>
+                                Professional Experience
+                            </h2>
+                
+                            <div class="template1-exp-item">
+                                <div class="template1-exp-header">
+                                    <h4 style="margin: 0; font-size: 16px; color: #333;">Senior Developer</h4>
+                                    <span class="template1-date-badge">JAN 2024 - PRESENT</span>
+                                </div>
+                                <p style="margin: 5px 0; font-size: 14px; color: #fc7703; font-weight: 600;">NextEducation | Hyderabad</p>
+                                <ul style="font-size: 13px; color: #555; line-height: 1.6; padding-left: 20px; margin-top: 10px;">
+                                    <li>Led development of a custom certificate designer using **Fabric.js**.</li>
+                                    <li>Optimized AngularJS performance, reducing load times by 30%.</li>
+                                </ul>
+                            </div>
+                        </div>
+            
+                       
+            
+                        <h2 class="template1-section-title-main" style="margin-top: 40px;">
+                            <span class="template1-accent-square"></span>
+                            Key Projects
+                        </h2>
+                        
+                        <div>
+                            <p style="font-size: 14px; margin-bottom: 5px;"><strong>E-commerce</strong></p>
+                            <p style="font-size: 13px; color: #666; line-height: 1.5;">Developed an authentic marketplace platform focusing on high-quality rendering and responsive UI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

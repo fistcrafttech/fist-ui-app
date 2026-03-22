@@ -1,0 +1,79 @@
+.resume-builder-container {
+    background: #e0e4e8;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.builder-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fc7703; /* FistCraft Orange */
+    padding: 10px 40px;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-text { font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+.tpl-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    color: white;
+    padding: 5px 20px;
+    margin: 0 5px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.tpl-btn.active {
+    background: white;
+    color: #fc7703;
+}
+
+.download-btn {
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Editor wrapper to mimic A4 paper */
+.editor-canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.paper-effect {
+    width: 210mm;
+    background: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Template Specific Styles */
+.paper-effect.professional { border-top: 15px solid #1a2a44; }
+
+/* CKEditor Custom Styling */
+.cke_chrome { border: none !important; }
+.cke_top { background: #f8f9fa !important; border-bottom: 1px solid #eee !important; }
+
+/* Print Sheet Styling (Must match what user sees in editor) */
+.print-sheet {
+    width: 210mm;
+    padding: 20mm;
+    background: white;
+    font-family: 'Times New Roman', serif;
+}
+
+.print-sheet.professional { border-top: 15px solid #1a2a44; }
+
+.print-sheet h1 { font-size: 24pt; margin-bottom: 5px; color: #1a1a1a; }
+.print-sheet h3 { border-bottom: 1px solid #333; margin-top: 20px; font-size: 14pt; padding-bottom: 3px; }
+.print-sheet ul { margin-left: 20px; }
